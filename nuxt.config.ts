@@ -7,6 +7,19 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Private (server-only) settings for the /admin dashboard. Set them with
+  // NUXT_ADMIN_EMAIL, NUXT_ADMIN_PASSWORD (or NUXT_ADMIN_PASSWORD_HASH), NUXT_ADMIN_SECRET and, for live
+  // hosting, NUXT_GITHUB_TOKEN. See .env.example. Never hard-code the values.
+  runtimeConfig: {
+    adminEmail: '',
+    adminPassword: '',
+    adminPasswordHash: '',
+    adminSecret: '',
+    githubToken: '',
+    githubRepo: 'Wayneurlt/WAYNE-GIFT',
+    githubBranch: 'main'
+  },
+
   app: {
     head: {
       title: 'Wayne Gift | Full-Stack Software Developer',

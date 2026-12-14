@@ -66,3 +66,67 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ Admin */
+/* In the components layer so utilities like `hidden` and `sm:inline-flex` can override them. */
+@layer components {
+  .a-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+
+  .a-input {
+    @apply w-full rounded-md border border-navy-lightest bg-navy px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber/60 focus:ring-2 focus:ring-amber/20 disabled:opacity-50;
+  }
+
+  .a-input-error {
+    @apply border-red-400/70 focus:border-red-400 focus:ring-red-400/20;
+  }
+
+  .a-btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-navy-lightest bg-navy-light px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-navy-lightest/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .a-btn-primary {
+    @apply border-amber bg-amber font-semibold text-navy hover:border-amber hover:bg-amber/90;
+  }
+
+  .a-btn-danger {
+    @apply border-red-500/40 text-red-300 hover:border-red-400 hover:bg-red-500/10;
+  }
+
+  .a-btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+
+  .a-icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-slate-400 transition hover:border-navy-lightest hover:bg-navy-lightest/60 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-slate-400;
+  }
+
+  .a-panel {
+    @apply rounded-lg border border-navy-lightest bg-navy-light/70;
+  }
+
+  .a-chip {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+@keyframes a-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes a-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes a-pop-in {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.a-slide-in { animation: a-slide-in 0.22s ease-out both; }
+.a-fade-in { animation: a-fade-in 0.18s ease-out both; }
+.a-pop-in { animation: a-pop-in 0.18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-slide-in, .a-fade-in, .a-pop-in { animation: none; }
+}
