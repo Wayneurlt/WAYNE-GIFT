@@ -2,6 +2,22 @@ import { access, constants, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { H3Event } from 'h3'
 import type { CollectionDef, Item } from '../../data/adminSchema'
+import bundledProjects from '../../data/projects.json'
+import bundledChatbots from '../../data/chatbots.json'
+import bundledTestimonials from '../../data/testimonials.json'
+import bundledExperience from '../../data/experience.json'
+import bundledSkills from '../../data/skills.json'
+
+// Copies of the data files baked into the server at build time. Serverless hosts
+// (like Vercel) don't ship the data/ folder, so reading from disk fails there.
+// These let the dashboard still load; saving then needs NUXT_GITHUB_TOKEN.
+const bundled: Record<string, unknown> = {
+  projects: bundledProjects,
+  chatbots: bundledChatbots,
+  testimonials: bundledTestimonials,
+  experience: bundledExperience,
+  skills: bundledSkills
+}
 
 type Raw = { json: any; sha?: string }
 
@@ -47,7 +63,12 @@ async function readRaw(event: H3Event, def: CollectionDef): Promise<Raw> {
     })
     return { json: JSON.parse(Buffer.from(res.content, 'base64').toString('utf8')), sha: res.sha }
   }
-  return { json: JSON.parse(await readFile(resolve(process.cwd(), def.file), 'utf8')) }
+  try {
+    return { json: JSON.parse(await readFile(resolve(process.cwd(), def.file), 'utf8')) }
+  } catch {
+    // No data folder on this host: fall back to the copy built into the server.
+    return { json: JSON.parse(JSON.stringify(bundled[def.key])) }
+  }
 }
 
 export async function readItems(event: H3Event, def: CollectionDef): Promise<Item[]> {

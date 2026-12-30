@@ -267,6 +267,8 @@ export function validateItem(def: CollectionDef, raw: Item): ItemResult {
       case 'tags':
       case 'lines': {
         const list = toList(input, f.kind)
+        // Tags are always saved as a list (even empty) because the site expects one.
+        if (!list.length && f.kind === 'tags' && !f.required) value[f.key] = []
         if (!list.length) {
           if (f.required) fail(`Add at least one ${f.label.toLowerCase().replace(/s$/, '')}.`)
           break

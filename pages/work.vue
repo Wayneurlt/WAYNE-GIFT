@@ -23,7 +23,7 @@ const filteredProjects = computed(() => {
   const list = projects.filter((project) => {
     if (activeCategory.value !== 'All' && project.category !== activeCategory.value) return false
     if (!q) return true
-    return [project.title, project.description, ...project.tags].some((text) => text.toLowerCase().includes(q))
+    return [project.title, project.description, ...(project.tags ?? [])].some((text) => text.toLowerCase().includes(q))
   })
   if (sortBy.value === 'az') return [...list].sort((a, b) => a.title.localeCompare(b.title))
   // Featured first; the rest keep the order they have in data/projects.ts.
